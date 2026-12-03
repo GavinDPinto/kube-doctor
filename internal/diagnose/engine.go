@@ -65,6 +65,12 @@ func Scan(ctx context.Context, snap *cluster.Snapshot, opts Options) []Finding {
 	for _, p := range pods {
 		findings = append(findings, e.diagnosePod(p)...)
 	}
+	for i := range snap.Deployments {
+		d := &snap.Deployments[i]
+		if e.inScope(d.Namespace) {
+			findings = append(findings, e.diagnoseDeployment(d)...)
+		}
+	}
 	findings = group(findings)
 	SortFindings(findings)
 	return findings
