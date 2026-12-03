@@ -179,6 +179,8 @@ func (e *engine) diagnoseContainer(p *corev1.Pod, cs *corev1.ContainerStatus) []
 		switch w.Reason {
 		case "CrashLoopBackOff":
 			return []*Finding{e.crashLoop(p, cs)}
+		case "ImagePullBackOff", "ErrImagePull", "InvalidImageName", "ErrImageNeverPull":
+			return []*Finding{e.imagePull(p, cs)}
 		case "ContainerCreating", "PodInitializing", "":
 			return nil
 		default:
