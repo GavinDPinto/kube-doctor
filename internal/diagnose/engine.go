@@ -178,6 +178,9 @@ func (e *engine) diagnoseContainer(p *corev1.Pod, cs *corev1.ContainerStatus) []
 	if w := cs.State.Waiting; w != nil {
 		switch w.Reason {
 		case "CrashLoopBackOff":
+			if t := cs.LastTerminationState.Terminated; t != nil && t.Reason == "OOMKilled" {
+				return []*Finding{e.oomKilled(p, cs)}
+			}
 			return []*Finding{e.crashLoop(p, cs)}
 		case "ImagePullBackOff", "ErrImagePull", "InvalidImageName", "ErrImageNeverPull":
 			return []*Finding{e.imagePull(p, cs)}
@@ -186,6 +189,12 @@ func (e *engine) diagnoseContainer(p *corev1.Pod, cs *corev1.ContainerStatus) []
 		default:
 			return []*Finding{e.containerWaiting(p, cs)}
 		}
+	}
+	if cs.State.Running != nil {
+		if t := cs.LastTerminationState.Terminated; t != nil && t.Reason == "OOMKilled" {
+			return []*Finding{e.oomKilled(p, cs)}
+		}
+		return nil
 	}
 	return nil
 }
