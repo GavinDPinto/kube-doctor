@@ -1,0 +1,1488 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "coredns-5d78c9869d-7xk2p",
+                "namespace": "kube-system",
+                "uid": "cefce4ff-355c-4930-8b93-e4ff355cb930",
+                "creationTimestamp": "2026-08-07T10:00:00Z",
+                "labels": {
+                    "app": "coredns",
+                    "pod-template-hash": "5d78c9869d"
+                },
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "coredns-5d78c9869d",
+                        "uid": "rs-coredns-5d78c9869d",
+                        "controller": true,
+                        "blockOwnerDeletion": true
+                    }
+                ]
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "name": "coredns",
+                        "image": "registry.k8s.io/coredns/coredns:v1.11.3",
+                        "resources": {
+                            "limits": {
+                                "memory": "170Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "70Mi"
+                            }
+                        },
+                        "terminationMessagePolicy": "File",
+                        "imagePullPolicy": "IfNotPresent"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "serviceAccountName": "default",
+                "nodeName": "worker-1",
+                "schedulerName": "default-scheduler"
+            },
+            "status": {
+                "phase": "Running",
+                "conditions": [
+                    {
+                        "type": "Initialized",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z"
+                    },
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z"
+                    },
+                    {
+                        "type": "ContainersReady",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z"
+                    },
+                    {
+                        "type": "PodScheduled",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z"
+                    }
+                ],
+                "hostIP": "10.0.1.8",
+                "podIP": "10.244.1.2",
+                "startTime": "2026-08-07T10:00:00Z",
+                "containerStatuses": [
+                    {
+                        "name": "coredns",
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-08-07T10:00:00Z"
+                            }
+                        },
+                        "lastState": {},
+                        "ready": true,
+                        "restartCount": 0,
+                        "image": "registry.k8s.io/coredns/coredns:v1.11.3",
+                        "imageID": "registry.k8s.io/coredns/coredns:v1.11.3@sha256:0000000000000000000000000000000000000000000000000000000000000027",
+                        "containerID": "containerd://coredns",
+                        "started": true
+                    }
+                ],
+                "qosClass": "Burstable"
+            }
+        },
+        {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "coredns-5d78c9869d-m9wq4",
+                "namespace": "kube-system",
+                "uid": "969de085-791c-4cc4-8fcc-e085791cfcc4",
+                "creationTimestamp": "2026-08-07T10:00:00Z",
+                "labels": {
+                    "app": "coredns",
+                    "pod-template-hash": "5d78c9869d"
+                },
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "coredns-5d78c9869d",
+                        "uid": "rs-coredns-5d78c9869d",
+                        "controller": true,
+                        "blockOwnerDeletion": true
+                    }
+                ]
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "name": "coredns",
+                        "image": "registry.k8s.io/coredns/coredns:v1.11.3",
+                        "resources": {
+                            "limits": {
+                                "memory": "170Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "70Mi"
+                            }
+                        },
+                        "terminationMessagePolicy": "File",
+                        "imagePullPolicy": "IfNotPresent"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "serviceAccountName": "default",
+                "nodeName": "worker-2",
+                "schedulerName": "default-scheduler"
+            },
+            "status": {
+                "phase": "Running",
+                "conditions": [
+                    {
+                        "type": "Initialized",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z"
+                    },
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z"
+                    },
+                    {
+                        "type": "ContainersReady",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z"
+                    },
+                    {
+                        "type": "PodScheduled",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z"
+                    }
+                ],
+                "hostIP": "10.0.1.8",
+                "podIP": "10.244.2.2",
+                "startTime": "2026-08-07T10:00:00Z",
+                "containerStatuses": [
+                    {
+                        "name": "coredns",
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-08-07T10:00:00Z"
+                            }
+                        },
+                        "lastState": {},
+                        "ready": true,
+                        "restartCount": 0,
+                        "image": "registry.k8s.io/coredns/coredns:v1.11.3",
+                        "imageID": "registry.k8s.io/coredns/coredns:v1.11.3@sha256:0000000000000000000000000000000000000000000000000000000000000027",
+                        "containerID": "containerd://coredns",
+                        "started": true
+                    }
+                ],
+                "qosClass": "Burstable"
+            }
+        },
+        {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "warehouse-6c9d8b7f5-b2n7x",
+                "namespace": "default",
+                "uid": "481410a7-851c-46b7-806b-10a7851c06b7",
+                "creationTimestamp": "2026-10-24T10:00:00Z",
+                "labels": {
+                    "app": "warehouse",
+                    "pod-template-hash": "6c9d8b7f5"
+                },
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "warehouse-6c9d8b7f5",
+                        "uid": "rs-warehouse-6c9d8b7f5",
+                        "controller": true,
+                        "blockOwnerDeletion": true
+                    }
+                ]
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "name": "warehouse",
+                        "image": "ghcr.io/acme/warehouse:7.1.0",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "8Gi"
+                            },
+                            "requests": {
+                                "cpu": "2",
+                                "memory": "8Gi"
+                            }
+                        },
+                        "terminationMessagePolicy": "File",
+                        "imagePullPolicy": "IfNotPresent"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "serviceAccountName": "default",
+                "nodeName": "worker-1",
+                "schedulerName": "default-scheduler"
+            },
+            "status": {
+                "phase": "Running",
+                "conditions": [
+                    {
+                        "type": "Initialized",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "ContainersReady",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "PodScheduled",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    }
+                ],
+                "hostIP": "10.0.1.8",
+                "podIP": "10.244.1.10",
+                "startTime": "2026-10-24T10:00:00Z",
+                "containerStatuses": [
+                    {
+                        "name": "warehouse",
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-10-24T10:00:00Z"
+                            }
+                        },
+                        "lastState": {},
+                        "ready": true,
+                        "restartCount": 0,
+                        "image": "ghcr.io/acme/warehouse:7.1.0",
+                        "imageID": "ghcr.io/acme/warehouse:7.1.0@sha256:000000000000000000000000000000000000000000000000000000000000001c",
+                        "containerID": "containerd://warehouse",
+                        "started": true
+                    }
+                ],
+                "qosClass": "Burstable"
+            }
+        },
+        {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "warehouse-6c9d8b7f5-h4k9z",
+                "namespace": "default",
+                "uid": "f23f196c-2ff0-4810-8481-196c2ff04810",
+                "creationTimestamp": "2026-10-24T10:00:00Z",
+                "labels": {
+                    "app": "warehouse",
+                    "pod-template-hash": "6c9d8b7f5"
+                },
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "warehouse-6c9d8b7f5",
+                        "uid": "rs-warehouse-6c9d8b7f5",
+                        "controller": true,
+                        "blockOwnerDeletion": true
+                    }
+                ]
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "name": "warehouse",
+                        "image": "ghcr.io/acme/warehouse:7.1.0",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "8Gi"
+                            },
+                            "requests": {
+                                "cpu": "2",
+                                "memory": "8Gi"
+                            }
+                        },
+                        "terminationMessagePolicy": "File",
+                        "imagePullPolicy": "IfNotPresent"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "serviceAccountName": "default",
+                "nodeName": "worker-2",
+                "schedulerName": "default-scheduler"
+            },
+            "status": {
+                "phase": "Running",
+                "conditions": [
+                    {
+                        "type": "Initialized",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "ContainersReady",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "PodScheduled",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    }
+                ],
+                "hostIP": "10.0.1.8",
+                "podIP": "10.244.2.10",
+                "startTime": "2026-10-24T10:00:00Z",
+                "containerStatuses": [
+                    {
+                        "name": "warehouse",
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-10-24T10:00:00Z"
+                            }
+                        },
+                        "lastState": {},
+                        "ready": true,
+                        "restartCount": 0,
+                        "image": "ghcr.io/acme/warehouse:7.1.0",
+                        "imageID": "ghcr.io/acme/warehouse:7.1.0@sha256:000000000000000000000000000000000000000000000000000000000000001c",
+                        "containerID": "containerd://warehouse",
+                        "started": true
+                    }
+                ],
+                "qosClass": "Burstable"
+            }
+        },
+        {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "warehouse-6c9d8b7f5-r8t2w",
+                "namespace": "default",
+                "uid": "39ab17a0-f7b9-4827-8182-17a0f7b91827",
+                "creationTimestamp": "2026-10-24T10:00:00Z",
+                "labels": {
+                    "app": "warehouse",
+                    "pod-template-hash": "6c9d8b7f5"
+                },
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "warehouse-6c9d8b7f5",
+                        "uid": "rs-warehouse-6c9d8b7f5",
+                        "controller": true,
+                        "blockOwnerDeletion": true
+                    }
+                ]
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "name": "warehouse",
+                        "image": "ghcr.io/acme/warehouse:7.1.0",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "8Gi"
+                            },
+                            "requests": {
+                                "cpu": "2",
+                                "memory": "8Gi"
+                            }
+                        },
+                        "terminationMessagePolicy": "File",
+                        "imagePullPolicy": "IfNotPresent"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "serviceAccountName": "default",
+                "nodeName": "worker-3",
+                "schedulerName": "default-scheduler"
+            },
+            "status": {
+                "phase": "Running",
+                "conditions": [
+                    {
+                        "type": "Initialized",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "ContainersReady",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    },
+                    {
+                        "type": "PodScheduled",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-24T10:00:00Z"
+                    }
+                ],
+                "hostIP": "10.0.1.8",
+                "podIP": "10.244.3.10",
+                "startTime": "2026-10-24T10:00:00Z",
+                "containerStatuses": [
+                    {
+                        "name": "warehouse",
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-10-24T10:00:00Z"
+                            }
+                        },
+                        "lastState": {},
+                        "ready": true,
+                        "restartCount": 0,
+                        "image": "ghcr.io/acme/warehouse:7.1.0",
+                        "imageID": "ghcr.io/acme/warehouse:7.1.0@sha256:000000000000000000000000000000000000000000000000000000000000001c",
+                        "containerID": "containerd://warehouse",
+                        "started": true
+                    }
+                ],
+                "qosClass": "Burstable"
+            }
+        },
+        {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "hello-7b9f6c5d4-k3m8v",
+                "namespace": "default",
+                "uid": "43dedd0e-018b-4d7e-80d7-dd0e018b0d7e",
+                "creationTimestamp": "2026-11-02T10:00:00Z",
+                "labels": {
+                    "app": "hello",
+                    "pod-template-hash": "7b9f6c5d4"
+                },
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "hello-7b9f6c5d4",
+                        "uid": "rs-hello-7b9f6c5d4",
+                        "controller": true,
+                        "blockOwnerDeletion": true
+                    }
+                ]
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "name": "hello",
+                        "image": "ghcr.io/acme/hello:1.0.0",
+                        "ports": [
+                            {
+                                "name": "http",
+                                "containerPort": 8080,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "resources": {
+                            "limits": {
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "64Mi"
+                            }
+                        },
+                        "terminationMessagePolicy": "File",
+                        "imagePullPolicy": "IfNotPresent"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "serviceAccountName": "default",
+                "nodeName": "worker-1",
+                "schedulerName": "default-scheduler"
+            },
+            "status": {
+                "phase": "Running",
+                "conditions": [
+                    {
+                        "type": "Initialized",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-02T10:00:00Z"
+                    },
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-02T10:00:00Z"
+                    },
+                    {
+                        "type": "ContainersReady",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-02T10:00:00Z"
+                    },
+                    {
+                        "type": "PodScheduled",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-02T10:00:00Z"
+                    }
+                ],
+                "hostIP": "10.0.1.8",
+                "podIP": "10.244.1.11",
+                "startTime": "2026-11-02T10:00:00Z",
+                "containerStatuses": [
+                    {
+                        "name": "hello",
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-02T10:00:00Z"
+                            }
+                        },
+                        "lastState": {},
+                        "ready": true,
+                        "restartCount": 0,
+                        "image": "ghcr.io/acme/hello:1.0.0",
+                        "imageID": "ghcr.io/acme/hello:1.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000018",
+                        "containerID": "containerd://hello",
+                        "started": true
+                    }
+                ],
+                "qosClass": "Burstable"
+            }
+        },
+        {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "hello-7b9f6c5d4-p6q2s",
+                "namespace": "default",
+                "uid": "e79791b6-54f2-46eb-8f6e-91b654f2f6eb",
+                "creationTimestamp": "2026-11-02T10:00:00Z",
+                "labels": {
+                    "app": "hello",
+                    "pod-template-hash": "7b9f6c5d4"
+                },
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "hello-7b9f6c5d4",
+                        "uid": "rs-hello-7b9f6c5d4",
+                        "controller": true,
+                        "blockOwnerDeletion": true
+                    }
+                ]
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "name": "hello",
+                        "image": "ghcr.io/acme/hello:1.0.0",
+                        "ports": [
+                            {
+                                "name": "http",
+                                "containerPort": 8080,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "resources": {
+                            "limits": {
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "64Mi"
+                            }
+                        },
+                        "terminationMessagePolicy": "File",
+                        "imagePullPolicy": "IfNotPresent"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "serviceAccountName": "default",
+                "nodeName": "worker-2",
+                "schedulerName": "default-scheduler"
+            },
+            "status": {
+                "phase": "Running",
+                "conditions": [
+                    {
+                        "type": "Initialized",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-02T10:00:00Z"
+                    },
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-02T10:00:00Z"
+                    },
+                    {
+                        "type": "ContainersReady",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-02T10:00:00Z"
+                    },
+                    {
+                        "type": "PodScheduled",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-02T10:00:00Z"
+                    }
+                ],
+                "hostIP": "10.0.1.8",
+                "podIP": "10.244.2.11",
+                "startTime": "2026-11-02T10:00:00Z",
+                "containerStatuses": [
+                    {
+                        "name": "hello",
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-02T10:00:00Z"
+                            }
+                        },
+                        "lastState": {},
+                        "ready": true,
+                        "restartCount": 0,
+                        "image": "ghcr.io/acme/hello:1.0.0",
+                        "imageID": "ghcr.io/acme/hello:1.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000018",
+                        "containerID": "containerd://hello",
+                        "started": true
+                    }
+                ],
+                "qosClass": "Burstable"
+            }
+        },
+        {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "ledger-8d6c5b4a3-wq7rt",
+                "namespace": "payments",
+                "uid": "326cf82c-49a4-4df1-84df-f82c49a44df1",
+                "creationTimestamp": "2026-11-05T09:54:00Z",
+                "labels": {
+                    "app": "ledger",
+                    "pod-template-hash": "8d6c5b4a3"
+                },
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "ledger-8d6c5b4a3",
+                        "uid": "rs-ledger-8d6c5b4a3",
+                        "controller": true,
+                        "blockOwnerDeletion": true
+                    }
+                ]
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "name": "ledger",
+                        "image": "registry.acme.io/payments/ledger:4.2.0",
+                        "resources": {
+                            "limits": {
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "terminationMessagePolicy": "File",
+                        "imagePullPolicy": "IfNotPresent"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "serviceAccountName": "default",
+                "nodeName": "worker-1",
+                "schedulerName": "default-scheduler"
+            },
+            "status": {
+                "phase": "Running",
+                "conditions": [
+                    {
+                        "type": "Initialized",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-05T09:54:00Z"
+                    },
+                    {
+                        "type": "Ready",
+                        "status": "False",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-05T09:54:00Z",
+                        "reason": "ContainersNotReady",
+                        "message": "containers with unready status: [ledger]"
+                    },
+                    {
+                        "type": "ContainersReady",
+                        "status": "False",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-05T09:54:00Z",
+                        "reason": "ContainersNotReady",
+                        "message": "containers with unready status: [ledger]"
+                    },
+                    {
+                        "type": "PodScheduled",
+                        "status": "True",
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-05T09:54:00Z"
+                    }
+                ],
+                "hostIP": "10.0.1.8",
+                "podIP": "10.244.1.33",
+                "startTime": "2026-11-05T09:54:00Z",
+                "containerStatuses": [
+                    {
+                        "name": "ledger",
+                        "state": {
+                            "waiting": {
+                                "reason": "ErrImagePull",
+                                "message": "failed to pull and unpack image \"registry.acme.io/payments/ledger:4.2.0\": failed to resolve reference \"registry.acme.io/payments/ledger:4.2.0\": failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://registry.acme.io/token?scope=repository%3Apayments%2Fledger%3Apull\u0026service=registry.acme.io: 401 Unauthorized"
+                            }
+                        },
+                        "lastState": {},
+                        "ready": false,
+                        "restartCount": 0,
+                        "image": "registry.acme.io/payments/ledger:4.2.0",
+                        "imageID": "",
+                        "started": false
+                    }
+                ],
+                "qosClass": "Burstable"
+            }
+        },
+        {
+            "kind": "Event",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "ledger-8d6c5b4a3-wq7rt.dc5433b145e5c6db",
+                "namespace": "payments",
+                "uid": "bbffe975-f37c-4e75-87e7-e975f37c7e75",
+                "creationTimestamp": "2026-11-05T09:54:00Z"
+            },
+            "involvedObject": {
+                "kind": "Pod",
+                "namespace": "payments",
+                "name": "ledger-8d6c5b4a3-wq7rt",
+                "uid": "326cf82c-49a4-4df1-84df-f82c49a44df1",
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{ledger}"
+            },
+            "reason": "Pulling",
+            "message": "Pulling image \"registry.acme.io/payments/ledger:4.2.0\"",
+            "source": {
+                "component": "kubelet",
+                "host": "worker-1"
+            },
+            "firstTimestamp": "2026-11-05T09:54:00Z",
+            "lastTimestamp": "2026-11-05T09:59:20Z",
+            "count": 5,
+            "type": "Normal",
+            "eventTime": null,
+            "reportingComponent": "kubelet",
+            "reportingInstance": "worker-1"
+        },
+        {
+            "kind": "Event",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "ledger-8d6c5b4a3-wq7rt.eedb55826400be37",
+                "namespace": "payments",
+                "uid": "2f590693-24ae-47bd-817b-069324ae17bd",
+                "creationTimestamp": "2026-11-05T09:54:00Z"
+            },
+            "involvedObject": {
+                "kind": "Pod",
+                "namespace": "payments",
+                "name": "ledger-8d6c5b4a3-wq7rt",
+                "uid": "326cf82c-49a4-4df1-84df-f82c49a44df1",
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{ledger}"
+            },
+            "reason": "Failed",
+            "message": "Failed to pull image \"registry.acme.io/payments/ledger:4.2.0\": failed to pull and unpack image \"registry.acme.io/payments/ledger:4.2.0\": failed to resolve reference \"registry.acme.io/payments/ledger:4.2.0\": failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://registry.acme.io/token?scope=repository%3Apayments%2Fledger%3Apull\u0026service=registry.acme.io: 401 Unauthorized",
+            "source": {
+                "component": "kubelet",
+                "host": "worker-1"
+            },
+            "firstTimestamp": "2026-11-05T09:54:00Z",
+            "lastTimestamp": "2026-11-05T09:59:20Z",
+            "count": 5,
+            "type": "Warning",
+            "eventTime": null,
+            "reportingComponent": "kubelet",
+            "reportingInstance": "worker-1"
+        },
+        {
+            "kind": "Event",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "ledger-8d6c5b4a3-wq7rt.f269a08bcd5f8c8b",
+                "namespace": "payments",
+                "uid": "f6d68794-2282-4ab1-88ab-879422828ab1",
+                "creationTimestamp": "2026-11-05T09:54:00Z"
+            },
+            "involvedObject": {
+                "kind": "Pod",
+                "namespace": "payments",
+                "name": "ledger-8d6c5b4a3-wq7rt",
+                "uid": "326cf82c-49a4-4df1-84df-f82c49a44df1",
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{ledger}"
+            },
+            "reason": "Failed",
+            "message": "Error: ErrImagePull",
+            "source": {
+                "component": "kubelet",
+                "host": "worker-1"
+            },
+            "firstTimestamp": "2026-11-05T09:54:00Z",
+            "lastTimestamp": "2026-11-05T09:59:20Z",
+            "count": 5,
+            "type": "Warning",
+            "eventTime": null,
+            "reportingComponent": "kubelet",
+            "reportingInstance": "worker-1"
+        },
+        {
+            "kind": "Deployment",
+            "apiVersion": "apps/v1",
+            "metadata": {
+                "name": "coredns",
+                "namespace": "kube-system",
+                "uid": "f4f1ad17-3da9-48e9-8c8e-ad173da9c8e9",
+                "creationTimestamp": "2026-10-06T10:00:00Z",
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                }
+            },
+            "spec": {
+                "replicas": 2,
+                "selector": {
+                    "matchLabels": {
+                        "app": "coredns"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "app": "coredns"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "name": "coredns",
+                                "image": "registry.k8s.io/coredns/coredns:v1.11.3",
+                                "resources": {}
+                            }
+                        ]
+                    }
+                },
+                "strategy": {
+                    "type": "RollingUpdate",
+                    "rollingUpdate": {
+                        "maxUnavailable": "25%",
+                        "maxSurge": "25%"
+                    }
+                },
+                "revisionHistoryLimit": 10,
+                "progressDeadlineSeconds": 600
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 2,
+                "updatedReplicas": 2,
+                "readyReplicas": 2,
+                "availableReplicas": 2,
+                "conditions": [
+                    {
+                        "type": "Available",
+                        "status": "True",
+                        "lastUpdateTime": "2026-11-05T09:00:00Z",
+                        "lastTransitionTime": "2026-11-05T09:00:00Z",
+                        "reason": "MinimumReplicasAvailable",
+                        "message": "Deployment has minimum availability."
+                    },
+                    {
+                        "type": "Progressing",
+                        "status": "True",
+                        "lastUpdateTime": "2026-11-05T09:00:00Z",
+                        "lastTransitionTime": "2026-11-05T09:00:00Z",
+                        "reason": "NewReplicaSetAvailable",
+                        "message": "ReplicaSet \"coredns-x\" has successfully progressed."
+                    }
+                ]
+            }
+        },
+        {
+            "kind": "Deployment",
+            "apiVersion": "apps/v1",
+            "metadata": {
+                "name": "warehouse",
+                "namespace": "default",
+                "uid": "84a695f7-d54c-4520-8052-95f7d54c0520",
+                "creationTimestamp": "2026-10-06T10:00:00Z",
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                }
+            },
+            "spec": {
+                "replicas": 3,
+                "selector": {
+                    "matchLabels": {
+                        "app": "warehouse"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "app": "warehouse"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "name": "warehouse",
+                                "image": "ghcr.io/acme/warehouse:7.1.0",
+                                "resources": {}
+                            }
+                        ]
+                    }
+                },
+                "strategy": {
+                    "type": "RollingUpdate",
+                    "rollingUpdate": {
+                        "maxUnavailable": "25%",
+                        "maxSurge": "25%"
+                    }
+                },
+                "revisionHistoryLimit": 10,
+                "progressDeadlineSeconds": 600
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 3,
+                "updatedReplicas": 3,
+                "readyReplicas": 3,
+                "availableReplicas": 3,
+                "conditions": [
+                    {
+                        "type": "Available",
+                        "status": "True",
+                        "lastUpdateTime": "2026-11-05T09:00:00Z",
+                        "lastTransitionTime": "2026-11-05T09:00:00Z",
+                        "reason": "MinimumReplicasAvailable",
+                        "message": "Deployment has minimum availability."
+                    },
+                    {
+                        "type": "Progressing",
+                        "status": "True",
+                        "lastUpdateTime": "2026-11-05T09:00:00Z",
+                        "lastTransitionTime": "2026-11-05T09:00:00Z",
+                        "reason": "NewReplicaSetAvailable",
+                        "message": "ReplicaSet \"warehouse-x\" has successfully progressed."
+                    }
+                ]
+            }
+        },
+        {
+            "kind": "Deployment",
+            "apiVersion": "apps/v1",
+            "metadata": {
+                "name": "hello",
+                "namespace": "default",
+                "uid": "af05672a-607e-496f-8a96-672a607ea96f",
+                "creationTimestamp": "2026-10-06T10:00:00Z",
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                }
+            },
+            "spec": {
+                "replicas": 2,
+                "selector": {
+                    "matchLabels": {
+                        "app": "hello"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "app": "hello"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "name": "hello",
+                                "image": "ghcr.io/acme/hello:1.0.0",
+                                "resources": {}
+                            }
+                        ]
+                    }
+                },
+                "strategy": {
+                    "type": "RollingUpdate",
+                    "rollingUpdate": {
+                        "maxUnavailable": "25%",
+                        "maxSurge": "25%"
+                    }
+                },
+                "revisionHistoryLimit": 10,
+                "progressDeadlineSeconds": 600
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 2,
+                "updatedReplicas": 2,
+                "readyReplicas": 2,
+                "availableReplicas": 2,
+                "conditions": [
+                    {
+                        "type": "Available",
+                        "status": "True",
+                        "lastUpdateTime": "2026-11-05T09:00:00Z",
+                        "lastTransitionTime": "2026-11-05T09:00:00Z",
+                        "reason": "MinimumReplicasAvailable",
+                        "message": "Deployment has minimum availability."
+                    },
+                    {
+                        "type": "Progressing",
+                        "status": "True",
+                        "lastUpdateTime": "2026-11-05T09:00:00Z",
+                        "lastTransitionTime": "2026-11-05T09:00:00Z",
+                        "reason": "NewReplicaSetAvailable",
+                        "message": "ReplicaSet \"hello-x\" has successfully progressed."
+                    }
+                ]
+            }
+        },
+        {
+            "kind": "Deployment",
+            "apiVersion": "apps/v1",
+            "metadata": {
+                "name": "ledger",
+                "namespace": "payments",
+                "uid": "c2849f3e-93d5-40a8-890a-9f3e93d590a8",
+                "creationTimestamp": "2026-10-06T10:00:00Z",
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                }
+            },
+            "spec": {
+                "replicas": 1,
+                "selector": {
+                    "matchLabels": {
+                        "app": "ledger"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "app": "ledger"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "name": "ledger",
+                                "image": "registry.acme.io/payments/ledger:4.2.0",
+                                "resources": {}
+                            }
+                        ]
+                    }
+                },
+                "strategy": {
+                    "type": "RollingUpdate",
+                    "rollingUpdate": {
+                        "maxUnavailable": "25%",
+                        "maxSurge": "25%"
+                    }
+                },
+                "revisionHistoryLimit": 10,
+                "progressDeadlineSeconds": 600
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updatedReplicas": 1,
+                "unavailableReplicas": 1,
+                "conditions": [
+                    {
+                        "type": "Available",
+                        "status": "False",
+                        "lastUpdateTime": "2026-11-05T09:00:00Z",
+                        "lastTransitionTime": "2026-11-05T09:00:00Z",
+                        "reason": "MinimumReplicasUnavailable",
+                        "message": "Deployment does not have minimum availability."
+                    },
+                    {
+                        "type": "Progressing",
+                        "status": "True",
+                        "lastUpdateTime": "2026-11-05T09:54:00Z",
+                        "lastTransitionTime": "2026-11-05T09:54:00Z",
+                        "reason": "ReplicaSetUpdated",
+                        "message": "ReplicaSet \"ledger-8d6c5b4a3\" is progressing."
+                    }
+                ]
+            }
+        },
+        {
+            "kind": "Node",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "cp-1",
+                "uid": "adc31901-05df-4f7a-8ff7-190105dfff7a",
+                "creationTimestamp": "2026-08-07T10:00:00Z",
+                "labels": {
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "cp-1",
+                    "kubernetes.io/os": "linux",
+                    "node-role.kubernetes.io/control-plane": "",
+                    "node.kubernetes.io/instance-type": "m6i.large",
+                    "topology.kubernetes.io/zone": "eu-west-1a"
+                }
+            },
+            "spec": {
+                "taints": [
+                    {
+                        "key": "node-role.kubernetes.io/control-plane",
+                        "effect": "NoSchedule"
+                    }
+                ]
+            },
+            "status": {
+                "capacity": {
+                    "cpu": "2",
+                    "memory": "8Gi",
+                    "pods": "110"
+                },
+                "allocatable": {
+                    "cpu": "2",
+                    "memory": "8Gi",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastHeartbeatTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z",
+                        "reason": "KubeletReady",
+                        "message": "kubelet is posting ready status"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 0
+                    }
+                },
+                "nodeInfo": {
+                    "machineID": "",
+                    "systemUUID": "",
+                    "bootID": "",
+                    "kernelVersion": "",
+                    "osImage": "",
+                    "containerRuntimeVersion": "",
+                    "kubeletVersion": "",
+                    "kubeProxyVersion": "",
+                    "operatingSystem": "",
+                    "architecture": ""
+                }
+            }
+        },
+        {
+            "kind": "Node",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "worker-1",
+                "uid": "588ace30-8987-48ff-828f-ce30898728ff",
+                "creationTimestamp": "2026-08-07T10:00:00Z",
+                "labels": {
+                    "disktype": "ssd",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "worker-1",
+                    "kubernetes.io/os": "linux",
+                    "node.kubernetes.io/instance-type": "m6i.xlarge",
+                    "topology.kubernetes.io/zone": "eu-west-1a"
+                }
+            },
+            "spec": {},
+            "status": {
+                "capacity": {
+                    "cpu": "4",
+                    "memory": "16Gi",
+                    "pods": "110"
+                },
+                "allocatable": {
+                    "cpu": "4",
+                    "memory": "16Gi",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastHeartbeatTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z",
+                        "reason": "KubeletReady",
+                        "message": "kubelet is posting ready status"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 0
+                    }
+                },
+                "nodeInfo": {
+                    "machineID": "",
+                    "systemUUID": "",
+                    "bootID": "",
+                    "kernelVersion": "",
+                    "osImage": "",
+                    "containerRuntimeVersion": "",
+                    "kubeletVersion": "",
+                    "kubeProxyVersion": "",
+                    "operatingSystem": "",
+                    "architecture": ""
+                }
+            }
+        },
+        {
+            "kind": "Node",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "worker-2",
+                "uid": "588acf30-8987-4ab2-82ab-cf3089872ab2",
+                "creationTimestamp": "2026-08-07T10:00:00Z",
+                "labels": {
+                    "disktype": "ssd",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "worker-2",
+                    "kubernetes.io/os": "linux",
+                    "node.kubernetes.io/instance-type": "m6i.xlarge",
+                    "topology.kubernetes.io/zone": "eu-west-1b"
+                }
+            },
+            "spec": {},
+            "status": {
+                "capacity": {
+                    "cpu": "4",
+                    "memory": "16Gi",
+                    "pods": "110"
+                },
+                "allocatable": {
+                    "cpu": "4",
+                    "memory": "16Gi",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastHeartbeatTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z",
+                        "reason": "KubeletReady",
+                        "message": "kubelet is posting ready status"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 0
+                    }
+                },
+                "nodeInfo": {
+                    "machineID": "",
+                    "systemUUID": "",
+                    "bootID": "",
+                    "kernelVersion": "",
+                    "osImage": "",
+                    "containerRuntimeVersion": "",
+                    "kubeletVersion": "",
+                    "kubeProxyVersion": "",
+                    "operatingSystem": "",
+                    "architecture": ""
+                }
+            }
+        },
+        {
+            "kind": "Node",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "worker-3",
+                "uid": "588ad030-8987-4c65-82c6-d03089872c65",
+                "creationTimestamp": "2026-08-07T10:00:00Z",
+                "labels": {
+                    "disktype": "hdd",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "worker-3",
+                    "kubernetes.io/os": "linux",
+                    "node.kubernetes.io/instance-type": "m6i.xlarge",
+                    "topology.kubernetes.io/zone": "eu-west-1c"
+                }
+            },
+            "spec": {},
+            "status": {
+                "capacity": {
+                    "cpu": "4",
+                    "memory": "16Gi",
+                    "pods": "110"
+                },
+                "allocatable": {
+                    "cpu": "4",
+                    "memory": "16Gi",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastHeartbeatTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z",
+                        "reason": "KubeletReady",
+                        "message": "kubelet is posting ready status"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 0
+                    }
+                },
+                "nodeInfo": {
+                    "machineID": "",
+                    "systemUUID": "",
+                    "bootID": "",
+                    "kernelVersion": "",
+                    "osImage": "",
+                    "containerRuntimeVersion": "",
+                    "kubeletVersion": "",
+                    "kubeProxyVersion": "",
+                    "operatingSystem": "",
+                    "architecture": ""
+                }
+            }
+        },
+        {
+            "kind": "Node",
+            "apiVersion": "v1",
+            "metadata": {
+                "name": "gpu-1",
+                "uid": "a432272f-8746-4db9-87db-272f87467db9",
+                "creationTimestamp": "2026-08-07T10:00:00Z",
+                "labels": {
+                    "accelerator": "nvidia-a100",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "gpu-1",
+                    "kubernetes.io/os": "linux",
+                    "node.kubernetes.io/instance-type": "p4d.2xlarge",
+                    "topology.kubernetes.io/zone": "eu-west-1a"
+                }
+            },
+            "spec": {
+                "taints": [
+                    {
+                        "key": "nvidia.com/gpu",
+                        "value": "present",
+                        "effect": "NoSchedule"
+                    }
+                ]
+            },
+            "status": {
+                "capacity": {
+                    "cpu": "8",
+                    "memory": "64Gi",
+                    "nvidia.com/gpu": "4",
+                    "pods": "110"
+                },
+                "allocatable": {
+                    "cpu": "8",
+                    "memory": "64Gi",
+                    "nvidia.com/gpu": "4",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "type": "Ready",
+                        "status": "True",
+                        "lastHeartbeatTime": null,
+                        "lastTransitionTime": "2026-08-07T10:00:00Z",
+                        "reason": "KubeletReady",
+                        "message": "kubelet is posting ready status"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 0
+                    }
+                },
+                "nodeInfo": {
+                    "machineID": "",
+                    "systemUUID": "",
+                    "bootID": "",
+                    "kernelVersion": "",
+                    "osImage": "",
+                    "containerRuntimeVersion": "",
+                    "kubeletVersion": "",
+                    "kubeProxyVersion": "",
+                    "operatingSystem": "",
+                    "architecture": ""
+                }
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
