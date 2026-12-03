@@ -1,0 +1,33 @@
+kube-doctor scan  namespace cache · source: file pending-nodeselector.json
+Scanned 1 pod and 1 deployment: 1 critical, 0 warning, 0 info
+
+ 1. CRITICAL cache/pod/redis-7c6b5d4e3-f5g7h  [Pending/NodeSelectorMismatch]
+   No node matches nodeSelector disktype=sdd
+   owner: Deployment/redis
+
+   Why
+     The pod may only run on nodes labelled disktype=sdd, and none of the 5 nodes has those labels.
+     Nodes do have disktype="ssd"; "sdd" looks like a typo. Across all 5 nodes, other blockers are:
+     untolerated taints (2 nodes).
+
+   Evidence
+     • Phase: Pending for 22m, not scheduled to any node
+     • Event Warning FailedScheduling: 0/5 nodes are available: 5 node(s) didn't match Pod's node affinity/selector. preemption: 0/5 nodes are available: 5 Preemption is not helpful for scheduling.
+     • Node cp-1: node-role.kubernetes.io/control-plane:NoSchedule; label disktype missing (want "sdd")
+     • Node gpu-1: nvidia.com/gpu=present:NoSchedule; label disktype missing (want "sdd")
+     • Node worker-1: label disktype="ssd" (want "sdd")
+     • Node worker-2: label disktype="ssd" (want "sdd")
+     • Node worker-3: label disktype="hdd" (want "sdd")
+
+   Fix
+     Fix the nodeSelector to match labels that exist (kubectl get nodes --show-labels), or label the
+     intended nodes.
+     $ kubectl get nodes --show-labels
+     $ kubectl label node <node> disktype=sdd
+
+     # kubectl -n cache edit deployment/redis
+     spec:
+       template:
+         spec:
+           nodeSelector:
+             disktype: <value-that-exists>   # was sdd

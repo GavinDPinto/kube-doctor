@@ -1,0 +1,36 @@
+kube-doctor scan  namespace orders · source: file configmap-key.json
+Scanned 1 pod and 1 deployment: 1 critical, 0 warning, 0 info
+
+ 1. CRITICAL orders/pod/orders-api-6f5e4d3c2-b7n4m (container api)  [CreateContainerConfigError/MissingConfigMapKey]
+   ConfigMap "orders-config" has no key "DATABASE_URL"
+   owner: Deployment/orders-api
+
+   Why
+     The container reads key "DATABASE_URL" from ConfigMap orders/orders-config (for env var
+     DATABASE_URL), but that key does not exist, so the kubelet refuses to create the container. The
+     configmap has a key "DATABASE_URI", which looks like what was meant.
+
+   Evidence
+     • State: Waiting (CreateContainerConfigError): couldn't find key DATABASE_URL in ConfigMap orders/orders-config
+     • Event Warning Failed (x66): Error: couldn't find key DATABASE_URL in ConfigMap orders/orders-config
+     • Env var DATABASE_URL reads key "DATABASE_URL" from ConfigMap orders-config
+     • ConfigMap orders-config has keys: CACHE_TTL, DATABASE_URI, LOG_LEVEL
+
+   Fix
+     Either fix the reference to use key "DATABASE_URI", or add key "DATABASE_URL" to the configmap.
+     The kubelet keeps retrying, so the container starts on its own once this is fixed; no restart
+     is needed.
+     $ kubectl -n orders patch configmap orders-config --type merge -p '{"data":{"DATABASE_URL":"<value>"}}'
+
+     # kubectl -n orders edit deployment/orders-api
+     spec:
+       template:
+         spec:
+           containers:
+             - name: api
+               env:
+                 - name: DATABASE_URL
+                   valueFrom:
+                     configMapKeyRef:
+                       name: orders-config
+                       key: DATABASE_URI   # was "DATABASE_URL"

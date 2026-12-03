@@ -1,0 +1,37 @@
+kube-doctor scan  namespace search · source: file probe-liveness.json
+Scanned 1 pod and 1 deployment: 0 critical, 1 warning, 0 info
+
+ 1. WARNING  search/pod/indexer-9f8e7d6c5-k8s2j (container indexer)  [Probe/LivenessFailing]
+   Liveness probe keeps failing and restarts container "indexer" (9 restarts)
+   owner: Deployment/indexer
+
+   Why
+     Each time the liveness probe fails failureThreshold times in a row, the kubelet kills and
+     restarts the container. The probe times out: the app takes longer than timeoutSeconds=1 to
+     answer. This happens when the app is overloaded, CPU-throttled, or the health check does
+     expensive work. The liveness probe starts after only 5s and there is no startupProbe, so a
+     slow-starting app is killed before it is up.
+
+   Evidence
+     • State: Running, ready=true, restarts=9
+     • Last state: Terminated (reason Error, exit code 143)
+     • Liveness probe: http GET :9200/healthz (initialDelaySeconds=5, periodSeconds=10, timeoutSeconds=1, failureThreshold=3)
+     • Event Warning Unhealthy (x27): Liveness probe failed: Get "http://10.244.1.17:9200/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+     • Event Normal Killing (x9): Container indexer failed liveness probe, will be restarted
+
+   Fix
+     Make the health endpoint cheap, give the container more CPU if it is throttled, and raise
+     timeoutSeconds.
+
+     # kubectl -n search edit deployment/indexer
+     spec:
+       template:
+         spec:
+           containers:
+             - name: indexer
+               livenessProbe:
+                 httpGet:
+                   path: /healthz
+                   port: 9200
+                 timeoutSeconds: 5   # was 1
+                 failureThreshold: 5

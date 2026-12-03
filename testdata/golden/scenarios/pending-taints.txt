@@ -1,0 +1,36 @@
+kube-doctor scan  namespace ml · source: file pending-taints.json
+Scanned 1 pod and 1 deployment: 1 critical, 0 warning, 0 info
+
+ 1. CRITICAL ml/pod/cuda-train-5c7d6e8f9-p9x3c  [Pending/UntoleratedTaints]
+   Pod does not tolerate the taint nvidia.com/gpu=present:NoSchedule on the nodes it can use
+   owner: Deployment/cuda-train
+
+   Why
+     Taints repel pods that do not explicitly tolerate them. The only node that matches the pod's
+     nodeSelector/affinity (gpu-1) carries the taint nvidia.com/gpu=present:NoSchedule and the pod
+     has no matching toleration. Across all 5 nodes, other blockers are: insufficient resources (2
+     nodes), nodeSelector mismatch (4 nodes).
+
+   Evidence
+     • Phase: Pending for 15m, not scheduled to any node
+     • Event Warning FailedScheduling: 0/5 nodes are available: 1 node(s) had untolerated taint {nvidia.com/gpu: present}, 4 node(s) didn't match Pod's node affinity/selector. preemption: 0/5 nodes are available: 5 Preemption is not helpful for scheduling.
+     • Node cp-1: node-role.kubernetes.io/control-plane:NoSchedule; label accelerator missing (want "nvidia-a100")
+     • Node gpu-1: nvidia.com/gpu=present:NoSchedule
+     • Node worker-1: label accelerator missing (want "nvidia-a100"); insufficient cpu: pod requests 2, node has 1850m free of 4 allocatable; insufficient memory: pod requests 8Gi, node has 7.9Gi free of 16Gi allocatable
+     • Node worker-2: label accelerator missing (want "nvidia-a100"); insufficient cpu: pod requests 2, node has 1850m free of 4 allocatable; insufficient memory: pod requests 8Gi, node has 7.9Gi free of 16Gi allocatable
+     • Node worker-3: label accelerator missing (want "nvidia-a100")
+
+   Fix
+     If the pod is meant to run on these dedicated nodes, add a toleration. Otherwise schedule it on
+     nodes without the taint, or remove the taint if it was left over.
+     $ kubectl taint nodes <node> nvidia.com/gpu:NoSchedule-   # remove the taint instead
+
+     # kubectl -n ml edit deployment/cuda-train
+     spec:
+       template:
+         spec:
+           tolerations:
+             - key: nvidia.com/gpu
+               operator: Equal
+               value: present
+               effect: NoSchedule

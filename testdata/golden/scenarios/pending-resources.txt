@@ -1,0 +1,38 @@
+kube-doctor scan  namespace ml · source: file pending-resources.json
+Scanned 1 pod and 1 deployment: 1 critical, 0 warning, 0 info
+
+ 1. CRITICAL ml/pod/trainer-6d8f9b7c5-l2v6k  [Pending/InsufficientResources]
+   Not enough free CPU and memory on the nodes the pod is allowed to use
+   owner: Deployment/trainer
+
+   Why
+     The pod requests cpu 6 and memory 24Gi. 4 of the 5 nodes do not have that much unreserved CPU
+     and memory, and the ones that do are ruled out: gpu-1 (nvidia.com/gpu=present:NoSchedule).
+     Requests are reserved capacity: the scheduler adds up the requests of pods already on each
+     node, regardless of their actual usage.
+
+   Evidence
+     • Phase: Pending for 40m, not scheduled to any node
+     • Event Warning FailedScheduling: 0/5 nodes are available: 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 1 node(s) had untolerated taint {nvidia.com/gpu: present}, 3 Insufficient cpu, 3 Insufficient memory. preemption: 0/5 nodes are available: 2 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+     • Node cp-1: node-role.kubernetes.io/control-plane:NoSchedule; insufficient cpu: pod requests 6, node has 2 free of 2 allocatable; insufficient memory: pod requests 24Gi, node has 8Gi free of 8Gi allocatable
+     • Node gpu-1: nvidia.com/gpu=present:NoSchedule
+     • Node worker-1: insufficient cpu: pod requests 6, node has 1850m free of 4 allocatable; insufficient memory: pod requests 24Gi, node has 7.9Gi free of 16Gi allocatable
+     • Node worker-2: insufficient cpu: pod requests 6, node has 1850m free of 4 allocatable; insufficient memory: pod requests 24Gi, node has 7.9Gi free of 16Gi allocatable
+     • Node worker-3: insufficient cpu: pod requests 6, node has 2 free of 4 allocatable; insufficient memory: pod requests 24Gi, node has 8Gi free of 16Gi allocatable
+
+   Fix
+     Lower the pod's requests to what it really uses, free up capacity (scale down or remove unused
+     workloads), or add nodes / let the cluster autoscaler add them.
+     $ kubectl describe nodes | grep -A8 'Allocated resources'
+     $ kubectl top nodes
+
+     # kubectl -n ml edit deployment/trainer
+     spec:
+       template:
+         spec:
+           containers:
+             - name: trainer
+               resources:
+                 requests:
+                   cpu: 3   # was 6; size to observed usage
+                   memory: 12Gi   # was 24Gi

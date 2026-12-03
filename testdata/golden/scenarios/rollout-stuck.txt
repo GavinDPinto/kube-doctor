@@ -1,0 +1,45 @@
+kube-doctor scan  namespace web · source: file rollout-stuck.json
+Scanned 4 pods and 1 deployment: 1 critical, 1 warning, 0 info
+
+ 1. CRITICAL web/deployment/checkout  [Deployment/RolloutStuck]
+   Rollout is stuck: 1 of 3 replicas updated, deadline of 600s exceeded
+
+   Why
+     The rollout to revision 8 made no progress for 600s, so Kubernetes marked it as failed. It does
+     not roll back on its own: the old pods keep serving (3 available), but the new ones never
+     become ready. Status of the new pods: Running (not ready) (the pod findings below explain why).
+
+   Evidence
+     • Replicas: 3 desired, 1 updated, 3 ready, 3 available, 1 unavailable
+     • Condition Progressing=False reason=ProgressDeadlineExceeded: ReplicaSet "checkout-7f6d5c4b3" has timed out progressing.
+     • Pod checkout-64b8c7d9e-c5v8n [old]: Running
+     • Pod checkout-64b8c7d9e-g2h6j [old]: Running
+     • Pod checkout-64b8c7d9e-t9r3e [old]: Running
+     • Pod checkout-7f6d5c4b3-m4x7p [new]: Running (not ready)
+
+   Fix
+     Fix the problem with the new pods and apply the corrected manifest, which starts a new rollout.
+     To restore service right away, roll back to the previous revision.
+     $ kubectl -n web rollout undo deployment/checkout
+     $ kubectl -n web rollout status deployment/checkout
+     $ kubectl -n web rollout history deployment/checkout
+
+ 2. WARNING  web/pod/checkout-7f6d5c4b3-m4x7p (container checkout)  [Probe/ReadinessFailing]
+   Readiness probe is failing for container "checkout", so it gets no traffic
+   owner: Deployment/checkout
+
+   Why
+     While the readiness probe fails, the pod is removed from Service endpoints and receives no
+     traffic. During a rollout, it also stops the rollout from progressing. The app answers the
+     probe with an HTTP 5xx error: it is running, but reports itself unhealthy, usually because a
+     dependency it checks (database, cache, downstream API) is unavailable.
+
+   Evidence
+     • State: Running, ready=false, restarts=0
+     • Readiness probe: http GET :8080/healthz/ready (initialDelaySeconds=10, periodSeconds=5, timeoutSeconds=2, failureThreshold=3)
+     • Event Warning Unhealthy (x296): Readiness probe failed: HTTP probe failed with statuscode: 503
+
+   Fix
+     Check the app logs for why its health endpoint fails. Readiness checks may include
+     dependencies; liveness checks should not, or one broken dependency restarts every pod.
+     $ kubectl -n web logs checkout-7f6d5c4b3-m4x7p -c checkout --tail=50

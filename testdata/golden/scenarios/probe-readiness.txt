@@ -1,0 +1,48 @@
+kube-doctor scan  namespace web · source: file probe-readiness.json
+Scanned 2 pods and 1 deployment: 2 critical, 0 warning, 0 info
+
+ 1. CRITICAL web/deployment/catalog  [Deployment/Unavailable]
+   No replicas available (0 of 2): the application is down
+
+   Why
+     None of the pods of this Deployment are available (status: Running (not ready)). The pod
+     findings below explain why.
+
+   Evidence
+     • Replicas: 2 desired, 2 updated, 0 ready, 0 available, 2 unavailable
+     • Pod catalog-58d7c6b9f-d7f2k: Running (not ready)
+     • Pod catalog-58d7c6b9f-w3z8q: Running (not ready)
+
+   Fix
+     Fix the pod problems reported below; the Deployment recovers by itself once the pods become
+     ready.
+     $ kubectl -n web rollout status deployment/catalog
+
+ 2. CRITICAL web/pod/catalog-58d7c6b9f-d7f2k (container catalog)  [Probe/ReadinessFailing]
+   Readiness probe is failing for container "catalog", so it gets no traffic
+   owner: Deployment/catalog · also affects 1 more: catalog-58d7c6b9f-w3z8q
+
+   Why
+     While the readiness probe fails, the pod is removed from Service endpoints and receives no
+     traffic. During a rollout, it also stops the rollout from progressing. The probe is
+     misconfigured: the probe checks port 8080, but the container listens on 3000, so it can never
+     succeed.
+
+   Evidence
+     • State: Running, ready=false, restarts=0
+     • Readiness probe: http GET :8080/ready (initialDelaySeconds=5, periodSeconds=10, timeoutSeconds=1, failureThreshold=3)
+     • Event Warning Unhealthy (x718): Readiness probe failed: Get "http://10.244.2.31:8080/ready": dial tcp 10.244.2.31:8080: connect: connection refused
+
+   Fix
+     Point the probe at the port the app actually listens on (3000).
+
+     # kubectl -n web edit deployment/catalog
+     spec:
+       template:
+         spec:
+           containers:
+             - name: catalog
+               readinessProbe:
+                 httpGet:
+                   path: /ready
+                   port: 3000

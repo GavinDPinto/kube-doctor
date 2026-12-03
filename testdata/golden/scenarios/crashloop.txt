@@ -1,0 +1,50 @@
+kube-doctor scan  namespace shop · source: file crashloop.json
+Scanned 2 pods and 1 deployment: 2 critical, 0 warning, 0 info
+
+ 1. CRITICAL shop/deployment/api  [Deployment/Unavailable]
+   No replicas available (0 of 2): the application is down
+
+   Why
+     None of the pods of this Deployment are available (status: CrashLoopBackOff). The pod findings
+     below explain why.
+
+   Evidence
+     • Replicas: 2 desired, 2 updated, 0 ready, 0 available, 2 unavailable
+     • Pod api-7d4b9c6f5-q8m4z: CrashLoopBackOff
+     • Pod api-7d4b9c6f5-x2k9p: CrashLoopBackOff
+
+   Fix
+     Fix the pod problems reported below; the Deployment recovers by itself once the pods become
+     ready.
+     $ kubectl -n shop rollout status deployment/api
+
+ 2. CRITICAL shop/pod/api-7d4b9c6f5-q8m4z (container api)  [CrashLoopBackOff]
+   Container "api" keeps crashing (exit code 1, 13 restarts)
+   owner: Deployment/api · also affects 1 more: api-7d4b9c6f5-x2k9p
+
+   Why
+     The container starts and then exits: the application failed with a generic error (code 1),
+     usually an unhandled exception or a failed startup check. Kubernetes restarts it with a growing
+     delay (up to 5 minutes), which is what CrashLoopBackOff means. The logs show that the
+     application cannot reach a service it depends on (a database, cache or API) and exits at
+     startup.
+
+   Evidence
+     • State: Waiting (CrashLoopBackOff): back-off 5m0s restarting failed container=api pod=api-7d4b9c6f5-q8m4z_shop(0c4b)
+     • Last state: Terminated (reason Error, exit code 1) with a 4-line termination message
+     • Restart count: 13
+     • Event Warning BackOff (x213): Back-off restarting failed container api in pod api-7d4b9c6f5-q8m4z_shop(0c4b)
+     • Log lines below come from the container's termination message (the tail of the crashed run).
+     • Log: 2026-11-05T09:58:42Z ERROR failed to connect to postgres: dial tcp 10.96.14.20:5432: connect: connection refused
+
+   Last log lines
+     │ 2026-11-05T09:58:41Z INFO  starting shop-api v2.14.0
+     │ 2026-11-05T09:58:41Z INFO  loading config from /etc/shop/config.yaml
+     │ 2026-11-05T09:58:42Z ERROR failed to connect to postgres: dial tcp 10.96.14.20:5432: connect: connection refused
+     │ 2026-11-05T09:58:42Z FATAL exiting: database unavailable
+
+   Fix
+     Check that the dependency is running and its Service name, port and credentials in the app's
+     configuration are right. Consider retrying with back-off at startup instead of exiting.
+     $ kubectl -n shop logs api-7d4b9c6f5-q8m4z -c api --previous --tail=50
+     $ kubectl -n shop rollout restart deployment/api   # after fixing the config

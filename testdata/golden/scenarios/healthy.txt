@@ -1,0 +1,2 @@
+kube-doctor scan  namespace default · source: file healthy.json
+Scanned 5 pods and 2 deployments: no problems found

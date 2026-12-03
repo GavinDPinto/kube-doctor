@@ -1,0 +1,28 @@
+kube-doctor scan  namespace batch · source: file imagepull-badtag.json
+Scanned 1 pod and 1 deployment: 1 critical, 0 warning, 0 info
+
+ 1. CRITICAL batch/pod/worker-5f7b8c9d6-tz4lq (container worker)  [ImagePull/ImageNotFound]
+   Image tag "v2.31" does not exist in ghcr.io/acme/worker
+   owner: Deployment/worker
+
+   Why
+     The registry has the repository ghcr.io/acme/worker but no image with tag "v2.31". The tag is
+     mistyped, was never pushed, or was deleted.
+
+   Evidence
+     • State: Waiting (ImagePullBackOff): Back-off pulling image "ghcr.io/acme/worker:v2.31"
+     • Image: ghcr.io/acme/worker:v2.31
+     • Event Warning Failed (x7): Failed to pull image "ghcr.io/acme/worker:v2.31": rpc error: code = NotFound desc = failed to pull and unpack image "ghcr.io/acme/worker:v2.31": failed to resolve reference "ghcr.io/acme/worker:v2.31": ghcr.io/acme/worker:v2.31: not found
+
+   Fix
+     Point the container at a tag that exists. List the available tags, then update the image.
+     $ crane ls ghcr.io/acme/worker   # or: skopeo list-tags docker://ghcr.io/acme/worker
+     $ kubectl -n batch set image deployment/worker worker=ghcr.io/acme/worker:<existing-tag>
+
+     # kubectl -n batch edit deployment/worker
+     spec:
+       template:
+         spec:
+           containers:
+             - name: worker
+               image: ghcr.io/acme/worker:<existing-tag>

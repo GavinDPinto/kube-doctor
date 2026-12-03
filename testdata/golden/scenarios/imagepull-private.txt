@@ -1,0 +1,29 @@
+kube-doctor scan  namespace payments · source: file imagepull-private.json
+Scanned 1 pod and 1 deployment: 1 critical, 0 warning, 0 info
+
+ 1. CRITICAL payments/pod/ledger-8d6c5b4a3-wq7rt (container ledger)  [ImagePull/Unauthorized]
+   Registry registry.acme.io refused to serve payments/ledger without valid credentials
+   owner: Deployment/ledger
+
+   Why
+     registry.acme.io/payments/ledger:4.2.0 is a private image and the pod has no imagePullSecrets
+     (and its ServiceAccount "default" provides none that work), so the pull is anonymous and gets
+     rejected.
+
+   Evidence
+     • State: Waiting (ErrImagePull): failed to pull and unpack image "registry.acme.io/payments/ledger:4.2.0": failed to resolve reference "registry.acme.io/payments/ledger:4.2.0": failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://registry.acme.io/token?scope=repository%3Apayments%2Fledger%3Apull&service=registry.acme.io: 401 Unauthorized
+     • Image: registry.acme.io/payments/ledger:4.2.0
+     • Event Warning Failed (x5): Failed to pull image "registry.acme.io/payments/ledger:4.2.0": failed to pull and unpack image "registry.acme.io/payments/ledger:4.2.0": failed to resolve reference "registry.acme.io/payments/ledger:4.2.0": failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://registry.acme.io/token?scope=repository%3Apayments%2Fledger%3Apull&service=registry.acme.i...
+
+   Fix
+     Create a docker-registry Secret with credentials for the registry and reference it from the pod
+     template (or attach it to the ServiceAccount).
+     $ kubectl -n payments create secret docker-registry regcred --docker-server=registry.acme.io --docker-username=<user> --docker-password=<token>
+     $ kubectl -n payments patch serviceaccount default -p '{"imagePullSecrets":[{"name":"regcred"}]}'   # alternative to editing the pod template
+
+     # kubectl -n payments edit deployment/ledger
+     spec:
+       template:
+         spec:
+           imagePullSecrets:
+             - name: regcred

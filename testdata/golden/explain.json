@@ -1,0 +1,93 @@
+{
+  "namespace": "analytics",
+  "name": "report-generator-74c8d9f6b-9vjxd",
+  "status": "CrashLoopBackOff",
+  "phase": "Running",
+  "node": "worker-3",
+  "ip": "10.244.3.52",
+  "qosClass": "Burstable",
+  "age": "35m",
+  "owner": "Deployment/report-generator",
+  "conditions": [
+    {
+      "type": "Initialized",
+      "status": "True"
+    },
+    {
+      "type": "Ready",
+      "status": "False",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [generator]"
+    },
+    {
+      "type": "ContainersReady",
+      "status": "False",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [generator]"
+    },
+    {
+      "type": "PodScheduled",
+      "status": "True"
+    }
+  ],
+  "containers": [
+    {
+      "name": "generator",
+      "image": "ghcr.io/acme/report-generator:3.2.0",
+      "state": "Waiting: CrashLoopBackOff (back-off 2m40s restarting failed container=generator pod=report-generator-74c8d9f6b-9vjxd_analytics(5e1f))",
+      "ready": false,
+      "restarts": 6,
+      "lastState": "Terminated: OOMKilled, exit code 137, 2m ago",
+      "requests": {
+        "cpu": "250m",
+        "memory": "128Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      }
+    }
+  ],
+  "events": [
+    {
+      "age": "40s",
+      "type": "Warning",
+      "reason": "BackOff",
+      "count": 31,
+      "object": "spec.containers{generator}",
+      "message": "Back-off restarting failed container generator in pod report-generator-74c8d9f6b-9vjxd_analytics(5e1f)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OOMKilled",
+      "severity": "critical",
+      "resource": {
+        "kind": "Pod",
+        "namespace": "analytics",
+        "name": "report-generator-74c8d9f6b-9vjxd",
+        "container": "generator"
+      },
+      "title": "Container \"generator\" was OOMKilled: it hit its 256Mi memory limit",
+      "rootCause": "The container tried to use more than its 256Mi memory limit, so the kernel killed it (exit code 137). Either the limit is too low for the workload, or the application leaks memory.",
+      "evidence": [
+        "State: Waiting (CrashLoopBackOff): back-off 2m40s restarting failed container=generator pod=report-generator-74c8d9f6b-9vjxd_analytics(5e1f)",
+        "Last state: Terminated (reason OOMKilled, exit code 137)",
+        "Restart count: 6",
+        "Memory request: 128Mi, limit: 256Mi",
+        "Usage at the time of the kill: at least 256Mi (the kernel kills the container when it reaches its limit)",
+        "Event Warning BackOff (x31): Back-off restarting failed container generator in pod report-generator-74c8d9f6b-9vjxd_analytics(5e1f)"
+      ],
+      "fix": {
+        "summary": "Raise the memory limit to about 384Mi (1.5x the current peak) and watch usage after the change. If usage keeps climbing to any limit, look for a memory leak instead. For JVM/Node.js apps, size the heap to ~75% of the limit.",
+        "commands": [
+          "kubectl -n analytics set resources deployment/report-generator -c generator --limits=memory=384Mi --requests=memory=128Mi",
+          "kubectl -n analytics top pod report-generator-74c8d9f6b-9vjxd --containers   # watch usage afterwards"
+        ],
+        "yaml": "# kubectl -n analytics edit deployment/report-generator\nspec:\n  template:\n    spec:\n      containers:\n        - name: generator\n          resources:\n            requests:\n              memory: 128Mi\n            limits:\n              memory: 384Mi"
+      },
+      "owner": "Deployment/report-generator"
+    }
+  ],
+  "healthy": false
+}

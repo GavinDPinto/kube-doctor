@@ -1,0 +1,38 @@
+kube-doctor scan  namespace reporting · source: file pending-affinity.json
+Scanned 1 pod and 1 deployment: 1 critical, 0 warning, 0 info
+
+ 1. CRITICAL reporting/pod/eu-reporting-8b7c6d5e4-n4m2b  [Pending/NodeAffinityMismatch]
+   No node satisfies the pod's required node affinity
+   owner: Deployment/eu-reporting
+
+   Why
+     requiredDuringSchedulingIgnoredDuringExecution demands topology.kubernetes.io/zone In
+     (eu-west-1d), and none of the 5 nodes matches. Unlike preferred affinity, required affinity is
+     a hard rule. Across all 5 nodes, other blockers are: untolerated taints (2 nodes).
+
+   Evidence
+     • Phase: Pending for 18m, not scheduled to any node
+     • Event Warning FailedScheduling: 0/5 nodes are available: 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 4 node(s) didn't match Pod's node affinity/selector. preemption: 0/5 nodes are available: 5 Preemption is not helpful for scheduling.
+     • Node cp-1: node-role.kubernetes.io/control-plane:NoSchedule; does not satisfy topology.kubernetes.io/zone In (eu-west-1d)
+     • Node gpu-1: nvidia.com/gpu=present:NoSchedule; does not satisfy topology.kubernetes.io/zone In (eu-west-1d)
+     • Node worker-1: does not satisfy topology.kubernetes.io/zone In (eu-west-1d)
+     • Node worker-2: does not satisfy topology.kubernetes.io/zone In (eu-west-1d)
+     • Node worker-3: does not satisfy topology.kubernetes.io/zone In (eu-west-1d)
+
+   Fix
+     Correct the affinity values to labels that exist, label suitable nodes, or relax the rule to
+     preferredDuringSchedulingIgnoredDuringExecution.
+     $ kubectl get nodes -L topology.kubernetes.io/zone,node.kubernetes.io/instance-type,kubernetes.io/arch
+
+     # kubectl -n reporting edit deployment/eu-reporting
+     spec:
+       template:
+         spec:
+           affinity:
+             nodeAffinity:
+               requiredDuringSchedulingIgnoredDuringExecution:
+                 nodeSelectorTerms:
+                   - matchExpressions:
+                       - key: topology.kubernetes.io/zone
+                         operator: In
+                         values: [<value-that-exists>]   # was eu-west-1d
