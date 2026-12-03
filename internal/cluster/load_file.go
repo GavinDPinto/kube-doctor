@@ -30,6 +30,10 @@ func LoadFile(path string) (*Snapshot, error) {
 		r = os.Stdin
 	} else {
 		f, err := os.Open(path)
+		if errors.Is(err, os.ErrNotExist) {
+			// Same wording on every OS (Windows says "cannot find the path").
+			return nil, fmt.Errorf("file not found: %s", path)
+		}
 		if err != nil {
 			return nil, err
 		}

@@ -58,6 +58,9 @@ func TestGoldenScan(t *testing.T) {
 			t.Fatalf("%s: exit %d, stderr %q", format, code, stderr)
 		}
 		// Make the path in the header independent of the checkout location.
+		// JSON escapes the backslashes of a Windows path, so replace that form too.
+		escaped, _ := json.Marshal(dump)
+		out = strings.ReplaceAll(out, string(escaped[1:len(escaped)-1]), "examples/cluster-dump.json")
 		out = strings.ReplaceAll(out, dump, "examples/cluster-dump.json")
 		golden(t, "scan."+ext, out)
 	}
@@ -197,7 +200,7 @@ func TestErrors(t *testing.T) {
 		{[]string{"scan", "--from-file", dump, "-o", "yaml"}, "unknown output format"},
 		{[]string{"scan", "--from-file", dump, "--severity", "loud"}, "unknown severity"},
 		{[]string{"scan", "--from-file", dump, "--color", "sometimes"}, "invalid --color"},
-		{[]string{"scan", "--from-file", "/does/not/exist.json"}, "no such file"},
+		{[]string{"scan", "--from-file", "/does/not/exist.json"}, "file not found: /does/not/exist.json"},
 		{[]string{"explain", "pod", "nope", "--from-file", dump}, `pod "nope" not found`},
 		{[]string{"explain", "deploy/api", "--from-file", dump}, "supports pods only"},
 		{[]string{"explain", "--from-file", dump}, "usage: explain pod NAME"},

@@ -99,8 +99,8 @@ func TestLoadBytesErrors(t *testing.T) {
 			t.Errorf("expected an error for %q", in)
 		}
 	}
-	if _, err := cluster.LoadFile(filepath.Join(t.TempDir(), "missing.json")); err == nil {
-		t.Error("expected an error for a missing file")
+	if _, err := cluster.LoadFile(filepath.Join(t.TempDir(), "missing.json")); err == nil || !strings.Contains(err.Error(), "file not found") {
+		t.Errorf("want a file-not-found error, got %v", err)
 	}
 }
 
