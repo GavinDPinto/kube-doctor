@@ -159,6 +159,10 @@ func (e *engine) diagnosePod(p *corev1.Pod) []Finding {
 		add(e.podFailed(p))
 		return findings
 	}
+	if p.Status.Phase == corev1.PodPending && p.Spec.NodeName == "" {
+		add(e.pending(p))
+		return findings
+	}
 
 	statuses := append(append([]corev1.ContainerStatus{}, p.Status.InitContainerStatuses...), p.Status.ContainerStatuses...)
 	for i := range statuses {
