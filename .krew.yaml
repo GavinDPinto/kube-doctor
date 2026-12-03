@@ -1,0 +1,71 @@
+# Krew plugin manifest template.
+#
+# The template placeholders use krew-release-bot's syntax. The release
+# workflow renders this file with hack/krewmanifest (filling in the version,
+# download URLs and sha256 sums) and attaches the result to the GitHub
+# release as doctor.yaml.
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: doctor
+spec:
+  version: {{ .TagName }}
+  homepage: https://github.com/GavinDPinto/kube-doctor
+  shortDescription: Diagnose unhealthy workloads and explain fixes
+  description: |
+    kubectl doctor finds unhealthy pods and deployments and explains, in
+    plain English, why they are failing and how to fix them, with the
+    evidence (status lines, events, logs) and a ready-to-apply YAML snippet.
+
+    It diagnoses CrashLoopBackOff (exit code and last logs), ImagePullBackOff
+    and ErrImagePull (bad tag, private registry, missing imagePullSecret),
+    OOMKilled (limit vs. usage and a suggested new limit), Pending pods
+    (insufficient CPU/memory, taints, nodeSelector/affinity mismatch,
+    unbound PVCs), failing readiness/liveness probes,
+    CreateContainerConfigError (missing ConfigMap/Secret or key) and
+    deployments stuck mid-rollout.
+
+    Reports print as colored text, Markdown or JSON. It also works offline
+    on a `kubectl get pods,events,deploy,nodes,pvc -A -o json` dump.
+  caveats: |
+    kubectl doctor needs permission to list pods, events, deployments and
+    replicasets in the namespaces you scan, and to read pod logs. Listing
+    nodes, PVCs, ConfigMaps and Secrets is optional and improves the
+    diagnosis. Secret values are never read into reports; only key names.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    {{addURIAndSha "https://github.com/GavinDPinto/kube-doctor/releases/download/{{ .TagName }}/kubectl-doctor_{{ .TagName }}_linux_amd64.tar.gz" .TagName }}
+    bin: kubectl-doctor
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    {{addURIAndSha "https://github.com/GavinDPinto/kube-doctor/releases/download/{{ .TagName }}/kubectl-doctor_{{ .TagName }}_linux_arm64.tar.gz" .TagName }}
+    bin: kubectl-doctor
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    {{addURIAndSha "https://github.com/GavinDPinto/kube-doctor/releases/download/{{ .TagName }}/kubectl-doctor_{{ .TagName }}_darwin_amd64.tar.gz" .TagName }}
+    bin: kubectl-doctor
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    {{addURIAndSha "https://github.com/GavinDPinto/kube-doctor/releases/download/{{ .TagName }}/kubectl-doctor_{{ .TagName }}_darwin_arm64.tar.gz" .TagName }}
+    bin: kubectl-doctor
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    {{addURIAndSha "https://github.com/GavinDPinto/kube-doctor/releases/download/{{ .TagName }}/kubectl-doctor_{{ .TagName }}_windows_amd64.zip" .TagName }}
+    bin: kubectl-doctor.exe
+  - selector:
+      matchLabels:
+        os: windows
+        arch: arm64
+    {{addURIAndSha "https://github.com/GavinDPinto/kube-doctor/releases/download/{{ .TagName }}/kubectl-doctor_{{ .TagName }}_windows_arm64.zip" .TagName }}
+    bin: kubectl-doctor.exe

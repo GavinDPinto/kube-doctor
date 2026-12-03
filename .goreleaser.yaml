@@ -1,0 +1,73 @@
+# GoReleaser configuration: https://goreleaser.com
+version: 2
+
+project_name: kube-doctor
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - &build
+    id: kube-doctor
+    main: ./cmd/kube-doctor
+    binary: kube-doctor
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X github.com/GavinDPinto/kube-doctor/internal/cli.Version={{ .Version }}
+      - -X github.com/GavinDPinto/kube-doctor/internal/cli.Commit={{ .ShortCommit }}
+      - -X github.com/GavinDPinto/kube-doctor/internal/cli.Date={{ .Date }}
+  # The same program under the name kubectl looks for, so it runs as
+  # `kubectl doctor`. Packaged separately for Krew.
+  - <<: *build
+    id: kubectl-doctor
+    main: ./cmd/kubectl-doctor
+    binary: kubectl-doctor
+
+archives:
+  - id: kube-doctor
+    ids: [kube-doctor]
+    name_template: "kube-doctor_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [LICENSE, README.md]
+  - id: kubectl-doctor
+    ids: [kubectl-doctor]
+    # Named with the tag (v-prefixed) to match the URLs in .krew.yaml.
+    name_template: "kubectl-doctor_{{ .Tag }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [LICENSE]
+
+checksum:
+  name_template: checksums.txt
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+
+release:
+  footer: |
+    Install as a kubectl plugin with Krew:
+
+    ```bash
+    kubectl krew install --manifest-url=https://github.com/GavinDPinto/kube-doctor/releases/download/{{ .Tag }}/doctor.yaml
+    ```
