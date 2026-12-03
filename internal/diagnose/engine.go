@@ -185,6 +185,12 @@ func (e *engine) diagnoseContainer(p *corev1.Pod, cs *corev1.ContainerStatus) []
 			if t := cs.LastTerminationState.Terminated; t != nil && t.Reason == "OOMKilled" {
 				return []*Finding{e.oomKilled(p, cs)}
 			}
+			if f := e.liveness(p, cs); f != nil {
+				return []*Finding{f}
+			}
+			if f := e.startup(p, cs); f != nil {
+				return []*Finding{f}
+			}
 			return []*Finding{e.crashLoop(p, cs)}
 		case "ImagePullBackOff", "ErrImagePull", "InvalidImageName", "ErrImageNeverPull":
 			return []*Finding{e.imagePull(p, cs)}
@@ -195,10 +201,16 @@ func (e *engine) diagnoseContainer(p *corev1.Pod, cs *corev1.ContainerStatus) []
 		}
 	}
 	if cs.State.Running != nil {
+		var out []*Finding
 		if t := cs.LastTerminationState.Terminated; t != nil && t.Reason == "OOMKilled" {
-			return []*Finding{e.oomKilled(p, cs)}
+			out = append(out, e.oomKilled(p, cs))
+		} else if f := e.liveness(p, cs); f != nil {
+			out = append(out, f)
 		}
-		return nil
+		if f := e.readiness(p, cs); f != nil {
+			out = append(out, f)
+		}
+		return out
 	}
 	return nil
 }
